@@ -26,7 +26,6 @@ if (!require(remotes)) {
 remotes::install_github("massbays-tech/wqformat")
 remotes::install_github("nbep/importwqd")
 
-
 # Add tinytex ----
 if (!require(tinytex)) {
   install.packages("tinytex")

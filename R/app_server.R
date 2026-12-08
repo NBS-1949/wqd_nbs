@@ -44,15 +44,8 @@ app_server <- function(input, output, session) {
     lng2 = max(df_sites$Longitude)
   )
 
-  watershed <- NULL
-  river <- NULL
-
-  if (exists("shp_watershed")) {
-    watershed <- shp_watershed
-  }
-  if (exists("shp_river")) {
-    river <- shp_river
-  }
+  watershed <- if (exists("shp_watershed")) shp_watershed else NULL
+  river <- if (exists("shp_river")) shp_river else NULL
 
   map_var <- importwqd::mod_map_server(
     "map",
