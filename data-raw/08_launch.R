@@ -11,13 +11,13 @@
 #' first `#` at the start of each line.
 #'
 #' @param launch_to Where to upload your website. Options: "shinyapps.io",
-#' "posit connect", "shiny server"
+#' "posit connect", "shiny server", "github"
 #' @param create_docker_file Whether to generate a tar.gz file that can be used
 #' to install the app locally.
 #'
 #' @noRd
 
-launch_to <- "posit connect"
+launch_to <- "github"
 create_docker_file <- FALSE
 
 # CODE - DO NOT EDIT BELOW THIS LINE -------------------------------------------
@@ -71,4 +71,6 @@ if (launch_to %in% c("shinyapps.io", "posit connect")) {
     lint = FALSE,
     forceUpdate = TRUE
   )
+} else if (launch_to == "github") {
+  rsconnect::writeManifest()
 }
